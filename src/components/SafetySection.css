@@ -1,0 +1,445 @@
+.safety-section {
+    padding: 100px 24px;
+    position: relative;
+}
+
+.section-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.section-header {
+    text-align: center;
+    margin-bottom: 56px;
+}
+
+.section-title {
+    font-family: 'Outfit', sans-serif;
+    font-size: clamp(32px, 5vw, 52px);
+    font-weight: 800;
+    color: #f0f0ff;
+    margin-bottom: 16px;
+    line-height: 1.15;
+}
+
+.section-desc {
+    font-size: 17px;
+    color: #8b8fac;
+    max-width: 560px;
+    margin: 0 auto;
+    line-height: 1.7;
+}
+
+/* Safety Grid */
+.safety-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    margin-bottom: 24px;
+}
+
+/* Map card */
+.safety-map-card {
+    padding: 24px;
+}
+
+.card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 20px;
+}
+
+.card-title {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 700;
+    font-size: 14px;
+    color: #f0f0ff;
+}
+
+.live-indicator {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 11px;
+    font-weight: 700;
+    color: #ff4757;
+    letter-spacing: 0.08em;
+}
+
+.live-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #ff4757;
+    animation: pulse 1.5s ease-in-out infinite;
+}
+
+.festival-map {
+    position: relative;
+    width: 100%;
+    height: 260px;
+    border-radius: 12px;
+    overflow: hidden;
+    margin-bottom: 16px;
+}
+
+.map-bg {
+    position: absolute;
+    inset: 0;
+    background:
+        radial-gradient(ellipse 60% 40% at 55% 40%, rgba(245, 166, 35, 0.06), transparent),
+        radial-gradient(ellipse 50% 50% at 75% 65%, rgba(255, 71, 87, 0.06), transparent),
+        linear-gradient(135deg, #0d0f1f, #13152a);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    border-radius: 12px;
+}
+
+/* Grid lines on map */
+.map-bg::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image:
+        linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+    background-size: 40px 40px;
+}
+
+.zone-dot {
+    position: absolute;
+    transform: translate(-50%, -50%);
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: rgba(var(--zone-color-rgb, 245, 166, 35), 0.15);
+    border: 2px solid var(--zone-color);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    z-index: 2;
+}
+
+.zone-dot.safe {
+    --zone-color: #00d4aa;
+    border-color: #00d4aa;
+    background: rgba(0, 212, 170, 0.15);
+}
+
+.zone-dot.warning {
+    --zone-color: #f5a623;
+    border-color: #f5a623;
+    background: rgba(245, 166, 35, 0.15);
+}
+
+.zone-dot.danger {
+    --zone-color: #ff4757;
+    border-color: #ff4757;
+    background: rgba(255, 71, 87, 0.15);
+    animation: alertPulse 1.5s ease infinite;
+}
+
+.zone-ring {
+    position: absolute;
+    inset: -6px;
+    border-radius: 50%;
+    border: 1px solid var(--zone-color, #f5a623);
+    opacity: 0.3;
+    animation: radar 2s ease-out infinite;
+}
+
+.zone-dot.danger .zone-ring {
+    border-color: #ff4757;
+}
+
+.zone-dot.safe .zone-ring {
+    border-color: #00d4aa;
+}
+
+.zone-label {
+    font-size: 11px;
+    font-weight: 800;
+    color: white;
+    z-index: 1;
+}
+
+.zone-dot.active {
+    transform: translate(-50%, -50%) scale(1.3);
+    z-index: 10;
+}
+
+.zone-tooltip {
+    position: absolute;
+    bottom: calc(100% + 10px);
+    left: 50%;
+    transform: translateX(-50%);
+    background: #1a1d35;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 10px;
+    padding: 10px 14px;
+    min-width: 130px;
+    text-align: left;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4);
+    animation: fadeIn 0.2s ease;
+    z-index: 100;
+}
+
+.tooltip-zone {
+    font-size: 12px;
+    font-weight: 700;
+    color: #f0f0ff;
+    margin-bottom: 4px;
+}
+
+.tooltip-density {
+    font-size: 11px;
+    color: #8b8fac;
+    margin-bottom: 6px;
+}
+
+.tooltip-status {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+.tooltip-status.safe {
+    color: #00d4aa;
+}
+
+.tooltip-status.warning {
+    color: #f5a623;
+}
+
+.tooltip-status.danger {
+    color: #ff4757;
+}
+
+.map-legend {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+.legend-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    color: #8b8fac;
+    font-weight: 500;
+}
+
+.legend-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+}
+
+/* Right panel */
+.safety-right {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.metrics-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+}
+
+.metric-card {
+    padding: 18px;
+}
+
+.metric-header {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 10px;
+}
+
+.metric-label {
+    font-size: 12px;
+    color: #8b8fac;
+    font-weight: 500;
+}
+
+.metric-value {
+    font-family: 'Outfit', sans-serif;
+    font-size: 28px;
+    font-weight: 800;
+    line-height: 1;
+    margin-bottom: 10px;
+}
+
+.metric-unit {
+    font-size: 16px;
+    opacity: 0.7;
+}
+
+.metric-bar {
+    height: 4px;
+    background: rgba(255, 255, 255, 0.06);
+    border-radius: 2px;
+    overflow: hidden;
+}
+
+.metric-bar-fill {
+    height: 100%;
+    border-radius: 2px;
+    transition: width 1.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Alerts */
+.alerts-card {
+    padding: 20px;
+    flex: 1;
+}
+
+.alerts-count {
+    font-size: 12px;
+    font-weight: 700;
+    color: #ff6b35;
+    background: rgba(255, 107, 53, 0.12);
+    padding: 3px 8px;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 107, 53, 0.25);
+}
+
+.alerts-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: 4px;
+}
+
+.alert-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    border: 1px solid transparent;
+    transition: all 0.2s ease;
+}
+
+.alert-item.alert-safe {
+    background: rgba(0, 212, 170, 0.06);
+    border-color: rgba(0, 212, 170, 0.15);
+}
+
+.alert-item.alert-warning {
+    background: rgba(245, 166, 35, 0.06);
+    border-color: rgba(245, 166, 35, 0.15);
+}
+
+.alert-item.alert-danger.active {
+    background: rgba(255, 71, 87, 0.08);
+    border-color: rgba(255, 71, 87, 0.25);
+    animation: alertPulse 2s ease infinite;
+}
+
+.alert-icon {
+    flex-shrink: 0;
+    margin-top: 1px;
+}
+
+.alert-item.alert-safe .alert-icon {
+    color: #00d4aa;
+}
+
+.alert-item.alert-warning .alert-icon {
+    color: #f5a623;
+}
+
+.alert-item.alert-danger .alert-icon {
+    color: #ff4757;
+}
+
+.alert-body {
+    flex: 1;
+}
+
+.alert-zone {
+    font-size: 12px;
+    font-weight: 700;
+    color: #f0f0ff;
+}
+
+.alert-msg {
+    font-size: 11px;
+    color: #8b8fac;
+    margin-top: 1px;
+}
+
+.alert-time {
+    font-size: 11px;
+    color: #8b8fac;
+    white-space: nowrap;
+}
+
+/* Features row */
+.safety-features {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+}
+
+.safety-feature {
+    padding: 20px;
+    text-align: center;
+}
+
+.sf-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    background: rgba(255, 107, 53, 0.12);
+    color: #ff6b35;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 12px;
+}
+
+.sf-title {
+    font-weight: 700;
+    font-size: 14px;
+    color: #f0f0ff;
+    margin-bottom: 8px;
+}
+
+.sf-desc {
+    font-size: 12px;
+    color: #8b8fac;
+    line-height: 1.6;
+}
+
+@media (max-width: 900px) {
+    .safety-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .safety-features {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .metrics-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 500px) {
+    .safety-features {
+        grid-template-columns: 1fr;
+    }
+}

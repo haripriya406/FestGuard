@@ -1,0 +1,367 @@
+.eco-section {
+    padding: 100px 24px;
+    background: linear-gradient(180deg, transparent 0%, rgba(0, 212, 170, 0.03) 50%, transparent 100%);
+}
+
+/* Festival selector */
+.fest-selector {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin-bottom: 40px;
+}
+
+.fest-btn {
+    padding: 10px 24px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: #8b8fac;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    font-family: 'Inter', sans-serif;
+}
+
+.fest-btn:hover {
+    background: rgba(0, 212, 170, 0.08);
+    border-color: rgba(0, 212, 170, 0.25);
+    color: #00d4aa;
+}
+
+.fest-btn.active {
+    background: rgba(0, 212, 170, 0.15);
+    border-color: rgba(0, 212, 170, 0.4);
+    color: #00d4aa;
+    box-shadow: 0 4px 16px rgba(0, 212, 170, 0.2);
+}
+
+/* Eco Grid */
+.eco-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+}
+
+/* Tips column */
+.eco-tips-col {
+    background: #13152a;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 20px;
+    padding: 24px;
+}
+
+.tips-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 16px;
+}
+
+.tips-title {
+    font-family: 'Outfit', sans-serif;
+    font-size: 20px;
+    font-weight: 800;
+    color: #f0f0ff;
+}
+
+.tips-progress-badge {
+    font-size: 12px;
+    font-weight: 700;
+    color: #00d4aa;
+    background: rgba(0, 212, 170, 0.1);
+    padding: 4px 10px;
+    border-radius: 999px;
+    border: 1px solid rgba(0, 212, 170, 0.2);
+}
+
+.tips-progress-bar {
+    height: 5px;
+    background: rgba(255, 255, 255, 0.06);
+    border-radius: 3px;
+    margin-bottom: 20px;
+    overflow: hidden;
+}
+
+.tips-progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #00d4aa, #00a882);
+    border-radius: 3px;
+    transition: width 0.5s ease;
+}
+
+.tips-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.tip-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 14px;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    border-radius: 12px;
+    cursor: pointer;
+    text-align: left;
+    transition: all 0.2s ease;
+    font-family: 'Inter', sans-serif;
+    width: 100%;
+}
+
+.tip-item:hover {
+    background: rgba(0, 212, 170, 0.06);
+    border-color: rgba(0, 212, 170, 0.2);
+}
+
+.tip-item.done {
+    background: rgba(0, 212, 170, 0.08);
+    border-color: rgba(0, 212, 170, 0.25);
+}
+
+.tip-dot {
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    border: 2px solid rgba(255, 255, 255, 0.2);
+    flex-shrink: 0;
+}
+
+.tip-item.done .tip-dot {
+    border-color: #00d4aa;
+}
+
+.tip-body {
+    flex: 1;
+}
+
+.tip-text {
+    font-size: 13px;
+    font-weight: 500;
+    color: #f0f0ff;
+    margin-bottom: 5px;
+    transition: opacity 0.2s;
+}
+
+.tip-item.done .tip-text {
+    opacity: 0.6;
+    text-decoration: line-through;
+}
+
+.tip-meta {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+}
+
+.tip-impact {
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    padding: 2px 7px;
+    border-radius: 999px;
+}
+
+.tip-category {
+    font-size: 11px;
+    color: #8b8fac;
+}
+
+.tips-done-banner {
+    margin-top: 16px;
+    padding: 14px;
+    background: linear-gradient(135deg, rgba(0, 212, 170, 0.15), rgba(0, 168, 130, 0.1));
+    border: 1px solid rgba(0, 212, 170, 0.3);
+    border-radius: 12px;
+    text-align: center;
+    font-weight: 700;
+    font-size: 14px;
+    color: #00d4aa;
+    animation: fadeIn 0.4s ease;
+}
+
+/* Footprint column */
+.eco-footprint-col {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.footprint-card {
+    padding: 24px;
+}
+
+.footprint-subtitle {
+    font-size: 12px;
+    color: #8b8fac;
+}
+
+.footprint-list {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin-top: 8px;
+}
+
+.footprint-item {}
+
+.footprint-labels {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 8px;
+}
+
+.footprint-label {
+    font-size: 13px;
+    font-weight: 600;
+    color: #f0f0ff;
+}
+
+.footprint-values {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+}
+
+.before-val {
+    color: #ff4757;
+    font-weight: 600;
+    text-decoration: line-through;
+    opacity: 0.7;
+}
+
+.after-val {
+    font-weight: 700;
+}
+
+.footprint-bar-group {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    margin-bottom: 4px;
+}
+
+.footprint-bar-wrap {
+    height: 5px;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 3px;
+    overflow: hidden;
+}
+
+.footprint-bar {
+    height: 100%;
+    border-radius: 3px;
+    transition: width 1s ease;
+}
+
+.footprint-bar.red {
+    background: rgba(255, 71, 87, 0.3);
+}
+
+.footprint-bar.green {
+    transition: width 1.2s ease;
+}
+
+.footprint-reduction {
+    font-size: 11px;
+    font-weight: 700;
+    text-align: right;
+}
+
+/* Eco Score */
+.eco-score-card {
+    padding: 24px;
+    text-align: center;
+}
+
+.eco-score-label {
+    font-size: 14px;
+    font-weight: 700;
+    color: #8b8fac;
+    margin-bottom: 16px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+}
+
+.eco-score-ring {
+    position: relative;
+    width: 110px;
+    height: 110px;
+    margin: 0 auto 16px;
+}
+
+.score-svg {
+    width: 100%;
+    height: 100%;
+}
+
+.score-center {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.score-number {
+    font-family: 'Outfit', sans-serif;
+    font-size: 32px;
+    font-weight: 900;
+    color: #00d4aa;
+    line-height: 1;
+}
+
+.score-pct {
+    font-size: 14px;
+    color: #00d4aa;
+    font-weight: 700;
+}
+
+.score-desc {
+    font-size: 14px;
+    color: #8b8fac;
+    margin-bottom: 20px;
+}
+
+.eco-badges {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+}
+
+.eco-badge {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    background: rgba(255, 255, 255, 0.04);
+    border: 2px solid rgba(255, 255, 255, 0.08);
+    filter: grayscale(1);
+    opacity: 0.4;
+    transition: all 0.3s ease;
+}
+
+.eco-badge.earned {
+    filter: none;
+    opacity: 1;
+    border-color: rgba(0, 212, 170, 0.4);
+    background: rgba(0, 212, 170, 0.1);
+    box-shadow: 0 0 14px rgba(0, 212, 170, 0.3);
+}
+
+@media (max-width: 900px) {
+    .eco-grid {
+        grid-template-columns: 1fr;
+    }
+}
